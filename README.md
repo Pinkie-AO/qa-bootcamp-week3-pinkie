@@ -100,3 +100,17 @@ The tests in `test_shop_data.py` are expected to fail while the database contain
 - Rule 2: Two duplicate customer email groups were found.
 
 These failures demonstrate that the automated tests successfully identify existing data-quality problems.
+
+## Day 14 - Chatbot and Agent Evaluation
+
+### Running the tests
+
+- Run `pytest` to execute the regression tests in `tests/`.
+- Run `pytest experiments/` to execute the chatbot evaluation experiments from Day 14.
+
+### Day 14 test files
+
+- `experiments/test_chatbot_rules.py`: Evaluates chatbot responses using rule-based checks, similarity scoring and repeated runs.
+- `tests/test_agent.py`: Tests the support agent's tool selection, arguments, order statuses and number of tool calls.
+
+Some support agent tests are expected to fail because they expose intentional defects in the mock agent, including incorrect tool selection, arguments and unintended changes to order statuses.
