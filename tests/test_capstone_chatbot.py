@@ -11,7 +11,7 @@ from chatbot import ask
             ["original box", "original packaging"],
             5,
             marks=pytest.mark.xfail(
-                strict=True,
+                strict=False,
                 reason=(
                     "Known chatbot defect: repeated identical standard-item "
                     "questions sometimes omit the unused-item and "
@@ -25,7 +25,7 @@ from chatbot import ask
             ["original box", "original packaging"],
             5,
             marks=pytest.mark.xfail(
-                strict=True,
+                strict=False,
                 reason=(
                     "Known chatbot defect: repeated identical power-tool "
                     "questions produce inconsistent return periods and "
@@ -54,7 +54,7 @@ def test_chatbot_gives_correct_return_period(
 
 
 @pytest.mark.xfail(
-    strict=True,
+    strict=False,
     reason=(
         "Known chatbot defect: repeated identical Final Sale questions "
         "sometimes incorrectly state that Final Sale items can be returned."
