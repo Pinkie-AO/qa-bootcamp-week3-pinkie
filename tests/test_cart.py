@@ -2,25 +2,38 @@ import requests
 
 
 BASE_URL = "https://api.practicesoftwaretesting.com"
-PRODUCT_ID = "01M8TZQFPMXH0TX3S75XFASX4K"
 
 
-def test_add_product_to_cart(cart):
-    print("Cart ID:", cart)
-
-    # Add product to cart
-    response = requests.post(
-        f"{BASE_URL}/carts/{cart}",
-        json={
-            "product_id": PRODUCT_ID,
-            "quantity": 1
-        },
+def get_valid_product_id():
+    """Retrieve a currently valid product ID from the products API."""
+    response = requests.get(
+        f"{BASE_URL}/products",
         timeout=10
     )
 
     assert response.status_code == 200
 
-    # Retrieve cart contents
+    products = response.json()["data"]
+    assert len(products) > 0
+
+    return products[0]["id"]
+
+
+def test_add_product_to_cart(cart):
+    """Verify that a product can be added and retrieved from a cart."""
+    product_id = get_valid_product_id()
+
+    add_response = requests.post(
+        f"{BASE_URL}/carts/{cart}",
+        json={
+            "product_id": product_id,
+            "quantity": 1
+        },
+        timeout=10
+    )
+
+    assert add_response.status_code == 200
+
     cart_response = requests.get(
         f"{BASE_URL}/carts/{cart}",
         timeout=10
@@ -29,11 +42,11 @@ def test_add_product_to_cart(cart):
     assert cart_response.status_code == 200
 
     cart_data = cart_response.json()
-    print("Cart response:", cart_data)
 
-    # Confirm product is in the cart
-    product_ids = [
-        item["product_id"] for item in cart_data["cart_items"]
+    matching_items = [
+        item for item in cart_data["cart_items"]
+        if item["product_id"] == product_id
     ]
 
-    assert PRODUCT_ID in product_ids   
+    assert len(matching_items) == 1
+    assert matching_items[0]["quantity"] == 1
