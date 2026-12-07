@@ -96,6 +96,11 @@ def test_similarity_against_human_label(item):
 
     result = score >= SIMILARITY_THRESHOLD
     expected = human_labels[item["id"]]
+    label = "Good" if expected else "Bad"
+    print(
+        f"{item['id']}: similarity={score:.2f}, "
+        f"human_label={label}"
+    )
 
     assert result == expected, (
         f"{item['id']}: similarity={score:.2f}, "
