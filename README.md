@@ -149,11 +149,21 @@ Run:
 pytest -v -rx
 ```
 
-Latest recorded result:
+**Latest local full regression run:**
 
 - 38 tests collected
-- 23 passed
-- 15 expected failures (XFAIL)
+- 26 passed
+- 12 expected failures (XFAIL)
 - 0 unexpected failures
 
-The expected failures are retained as evidence of known issues and should be reviewed again when the underlying chatbot, agent or database defects are addressed.
+This was one successful local regression run. It does not establish that the chatbot responses are consistently correct across repeated runs.
+
+**Latest GitHub Actions run:**
+
+- 1 failed
+- 25 passed
+- 12 expected failures (XFAIL)
+
+The Final Sale chatbot test failed because only 2 out of 5 responses met the expected conditions. A subsequent local chatbot run also exposed an intermittent failure in the standard-item return test.
+
+These failures demonstrate inconsistent chatbot responses. The tests and assertions are retained to make the defects visible rather than weakening them to obtain a passing result.
